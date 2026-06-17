@@ -2,7 +2,7 @@
 
 Unofficial personal automation that mirrors your Spotify currently playing track into Telegram profile music.
 
-![Spotify to Telegram profile music flow](assets/flow.png)
+![Spotify to Telegram profile music flow](assets/flow.webp)
 
 This project is a proof of concept. It does not download audio from Spotify. When a matching iTunes preview is available, the preview clip is downloaded locally, uploaded to your private Telegram cache channel, and used as the Telegram profile music document.
 
@@ -28,7 +28,7 @@ This project is a proof of concept. It does not download audio from Spotify. Whe
 - `src/spotify_bridge.py` - Spotify OAuth, currently-playing reads, and end-to-end sync
 - `src/itunes_preview.py` - iTunes Search API preview lookup and matching
 - `src/telegram_cache.py` - Telegram cache upload, profile music save, and local mapping tools
-- `assets/flow.png` - README flow diagram
+- `assets/flow.webp` - README flow diagram
 
 ## Install
 
