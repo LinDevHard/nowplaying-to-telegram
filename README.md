@@ -2,15 +2,7 @@
 
 Unofficial personal automation that mirrors your Spotify currently playing track into Telegram profile music.
 
-```text
-Spotify currently playing
-        ↓
-iTunes Search API preview lookup
-        ↓
-private Telegram cache channel
-        ↓
-Telegram account.saveMusic
-```
+![Spotify to Telegram profile music flow](assets/flow.png)
 
 This project is a proof of concept. It does not download audio from Spotify. When a matching iTunes preview is available, the preview clip is downloaded locally, uploaded to your private Telegram cache channel, and used as the Telegram profile music document.
 
@@ -30,6 +22,13 @@ This project is a proof of concept. It does not download audio from Spotify. Whe
 - Spotify developer app
 - Telegram API app credentials from `https://my.telegram.org/apps`
 - A private Telegram channel for cached preview uploads
+
+## Project Layout
+
+- `src/spotify_bridge.py` - Spotify OAuth, currently-playing reads, and end-to-end sync
+- `src/itunes_preview.py` - iTunes Search API preview lookup and matching
+- `src/telegram_cache.py` - Telegram cache upload, profile music save, and local mapping tools
+- `assets/flow.png` - README flow diagram
 
 ## Install
 
@@ -74,20 +73,20 @@ http://127.0.0.1:8888/callback
 Login once:
 
 ```bash
-python3 spotify_bridge.py spotify-login
+python3 src/spotify_bridge.py spotify-login
 ```
 
 If your dashboard uses `localhost` instead, pass the same redirect URI to the CLI:
 
 ```bash
-python3 spotify_bridge.py spotify-login \
+python3 src/spotify_bridge.py spotify-login \
   --redirect-uri "http://localhost:8888/callback"
 ```
 
 There is also a manual fallback:
 
 ```bash
-python3 spotify_bridge.py spotify-login --manual
+python3 src/spotify_bridge.py spotify-login --manual
 ```
 
 ## Telegram Setup
@@ -112,37 +111,37 @@ The first Telegram command may ask for your login code and 2FA password. The ses
 Check what Spotify reports:
 
 ```bash
-python3 spotify_bridge.py current
+python3 src/spotify_bridge.py current
 ```
 
 Sync once:
 
 ```bash
-python3 -u spotify_bridge.py sync-once
+python3 -u src/spotify_bridge.py sync-once
 ```
 
 Run continuously:
 
 ```bash
-python3 -u spotify_bridge.py watch --interval 30
+python3 -u src/spotify_bridge.py watch --interval 30
 ```
 
 If the current track is paused and you still want to sync it:
 
 ```bash
-python3 -u spotify_bridge.py sync-once --include-paused
+python3 -u src/spotify_bridge.py sync-once --include-paused
 ```
 
 Force re-saving the current track:
 
 ```bash
-python3 -u spotify_bridge.py sync-once --force
+python3 -u src/spotify_bridge.py sync-once --force
 ```
 
 Remove a bad local Spotify-to-Telegram mapping:
 
 ```bash
-python3 telegram_cache.py unlink \
+python3 src/telegram_cache.py unlink \
   --spotify-track-id "spotify:track:..."
 ```
 
